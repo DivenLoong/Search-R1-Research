@@ -1,0 +1,9 @@
+panel,n,method,unweighted_em_pct,reweighted_nq_em_pct,f1_pct,offline_recall_at_3_pct,unresolved_all_turns,retrieval_p50_s,delta_em_vs_dense_pp,mcnemar_p
+"NQ Stratified Pilot",300,"Dense E5 (top-3)",25.33,43.47,33.04,null,9,null,0.00,null
+"NQ Stratified Pilot",300,"BM25 Lucene (top-3)",12.33,21.94,20.67,null,15,0.033,-13.00,8.07e-8
+"NQ Stratified Pilot",300,"Weighted RRF (D50+B50, k=10, 5:1)",23.67,41.71,30.77,null,15,0.110,-1.67,0.3833
+"NQ Stratified Pilot",300,"Qwen3-Reranker-0.6B (D20->top-3)",26.67,44.00,35.26,null,12,0.376,+1.33,0.627
+"NQ Stratified Pilot",300,"BGE-reranker-v2-m3 (D20->top-3)",28.67,47.42,36.44,null,7,0.200,+3.33,0.1214
+"NQ Independent Holdout",1000,"Dense E5 (top-3)",41.20,41.14,49.97,68.90,38,0.062,0.00,null
+"NQ Independent Holdout",1000,"Qwen3-Reranker-0.6B (D20->top-3)",41.40,41.35,49.83,71.40,34,0.333,+0.20,0.9366
+"NQ Independent Holdout",1000,"BGE-reranker-v2-m3 (D20->top-3)",44.40,44.34,53.37,75.00,31,0.123,+3.20,0.0117

@@ -1,0 +1,27 @@
+# Frozen optimal retrieval configuration: E5 Dense top-20 -> BGE-reranker-v2-m3 top-3.
+# Confirmed +3.20 pp EM on NQ 1,000 holdout (p=0.0117) and +3.03 pp on 7-source 725 (p=0.0487).
+
+service:
+  host: "0.0.0.0"
+  port: 8000
+  backend: "rerank"
+  dense_depth: 20
+  final_topk: 3
+
+corpus:
+  jsonl_path: "./data/wiki-18-corpus/wiki-18-corpus.jsonl"
+  offsets_path: "./data/wiki-18-offsets/wiki-18-corpus.offsets.npy"
+  num_docs: 21015324
+
+dense:
+  model_path: "./models/e5-base-v2"
+  index_path: "./data/wiki-18-e5-index/e5_Flat.index"
+  budget_gb: 1.8
+  offload_to_cpu: true
+
+reranker:
+  type: "bge_sequence_classifier"
+  model_path: "./models/bge-reranker-v2-m3"
+  max_length: 512
+  batch_size: 8
+  offload_to_cpu: true

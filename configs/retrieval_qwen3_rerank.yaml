@@ -1,0 +1,28 @@
+# Comparison configuration: E5 Dense top-20 -> Qwen3-Reranker-0.6B top-3.
+# Exhibits offline Recall@3 gains (+2.50 pp) that fail to transfer to end-to-end EM (+0.20 pp, p=0.937).
+
+service:
+  host: "0.0.0.0"
+  port: 8000
+  backend: "rerank"
+  dense_depth: 20
+  final_topk: 3
+
+corpus:
+  jsonl_path: "./data/wiki-18-corpus/wiki-18-corpus.jsonl"
+  offsets_path: "./data/wiki-18-offsets/wiki-18-corpus.offsets.npy"
+  num_docs: 21015324
+
+dense:
+  model_path: "./models/e5-base-v2"
+  index_path: "./data/wiki-18-e5-index/e5_Flat.index"
+  budget_gb: 1.8
+  offload_to_cpu: true
+
+reranker:
+  type: "qwen3_causal"
+  model_path: "./models/Qwen3-Reranker-0.6B"
+  max_length: 1024
+  batch_size: 4
+  instruction: "Given a web search query, retrieve relevant passages that answer the query"
+  offload_to_cpu: true

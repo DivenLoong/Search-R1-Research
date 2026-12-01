@@ -1,0 +1,5 @@
+setting,precision,n,em_pct,se_pct,persistent_invalid_actions,invalid_action_rate_pct,runtime_min,throughput_tok_s,notes
+"Search-R1 Paper (Table 2, 3B base+GRPO)",bf16,51713,42.10,null,null,null,null,null,"Official reference reported in arXiv:2503.09516"
+"Pre-Alignment Loop (before 10 fixes)",4bit-NF4,4000,23.70,null,null,null,null,null,"Right-padding, 256 max_new, invalid-action=stop, answer-first"
+"Aligned Reproduction (4-bit NF4)",4bit-NF4,4000,42.77,0.78,100,2.50,118,93,"1711/4000 correct; paired same seed/batch"
+"Aligned Reproduction (8-bit)",8bit,4000,44.62,0.79,10,0.25,301,46,"1785/4000 correct; +1.85 pp vs 4-bit (170 4bit-only, 244 8bit-only)"

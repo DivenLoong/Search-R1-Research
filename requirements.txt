@@ -1,0 +1,16 @@
+torch>=2.2.0
+transformers>=4.45.0
+accelerate>=0.30.0
+bitsandbytes>=0.43.0
+sentence-transformers>=3.0.0
+numpy>=1.26.0
+pandas>=2.1.0
+pyarrow>=15.0.0
+fastapi>=0.110.0
+uvicorn>=0.29.0
+pydantic>=2.6.0
+requests>=2.31.0
+pyyaml>=6.0.1
+matplotlib>=3.8.0
+# Optional for standalone BM25 service in an isolated JDK 21 environment:
+# pyserini>=1.2.0

@@ -1,0 +1,32 @@
+# Byte / PyTorch / HuggingFace artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local model weights, large corpora, and FAISS/Lucene indexes
+models/
+checkpoints/
+data/
+indexes/
+*.index
+*.npy
+*.npz
+*.parquet
+*.safetensors
+*.bin
+
+# Runtime outputs and logs
+outputs/
+logs/
+*.log
+checkpoint*.jsonl
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

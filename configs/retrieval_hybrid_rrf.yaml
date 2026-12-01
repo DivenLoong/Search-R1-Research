@@ -1,0 +1,30 @@
+# Hybrid Dense + BM25 weighted Reciprocal Rank Fusion configuration.
+# Selected on 1,445-question dev split; yielded null E2E EM change vs Dense (-1.67 pp, p=0.383).
+
+service:
+  host: "0.0.0.0"
+  port: 8000
+  backend: "hybrid"
+  dense_depth: 50
+  bm25_depth: 50
+  final_topk: 3
+
+corpus:
+  jsonl_path: "./data/wiki-18-corpus/wiki-18-corpus.jsonl"
+  offsets_path: "./data/wiki-18-offsets/wiki-18-corpus.offsets.npy"
+  num_docs: 21015324
+
+dense:
+  model_path: "./models/e5-base-v2"
+  index_path: "./data/wiki-18-e5-index/e5_Flat.index"
+  budget_gb: 1.8
+  offload_to_cpu: true
+
+bm25:
+  url: "http://127.0.0.1:8001/retrieve"
+
+fusion:
+  method: "rrf"
+  rrf_k: 10
+  dense_weight: 5.0
+  bm25_weight: 1.0

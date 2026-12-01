@@ -1,0 +1,4 @@
+panel,n,protocol,dense_em_pct,bge_em_pct,delta_em_pp,bootstrap_ci95_low_pp,bootstrap_ci95_high_pp,bge_only_correct,dense_only_correct,mcnemar_p,dense_f1_pct,bge_f1_pct
+"NQ Independent Holdout",1000,"Same-batch paired (batch<=32)",41.20,44.40,+3.20,+0.80,+5.60,92,60,0.01167,49.97,53.37
+"Seven-Source Cross-Domain",725,"Same-batch paired (batch<=32)",37.38,40.41,+3.03,+0.14,+5.93,68,46,0.04872,44.69,49.32
+"Full NQ (Reference Only)",3610,"Cross-batch reference (Dense b8 vs BGE b32)",42.24,44.29,+2.05,+0.75,+3.35,332,258,0.00262,50.30,52.66

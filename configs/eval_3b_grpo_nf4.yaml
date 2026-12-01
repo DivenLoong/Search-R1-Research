@@ -1,0 +1,32 @@
+# Protocol-aligned 4-bit NF4 evaluation configuration for Search-R1 3B Base + GRPO.
+# Targets single-GPU consumer hardware (8 GB VRAM, 24 GB host RAM).
+
+model:
+  path: "./models/searchr1-3b-em-grpo-v0.3"
+  precision: "4bit" # Options: 4bit (NF4), 8bit, bf16 (bf16 OOMs on 8 GB VRAM at turn 4)
+
+data:
+  test_parquet: "./data/nq_hotpotqa_train/test.parquet"
+  rows_jsonl: null
+  split: "all"
+  limit: 1000
+
+rollout:
+  max_turns: 4                 # Total generation steps = max_turns + 1 (final do_search=False step)
+  max_new_tokens: 500          # Matches official evaluate.sh data.max_response_length=500
+  max_obs_length: 500          # Matches official evaluate.sh data.max_obs_length=500
+  temperature: 1.0             # Matches official rollout.temperature=1
+  top_p: 0.95                  # Matches official evaluate.sh effective default top_p=0.95
+  seed: 0
+  early_stop_on_marker: true   # Stop batch on </search>, </answer>, or EOS (2.5-5x speedup)
+
+batching:
+  adaptive: true
+  batch_table: "700:32,1200:16,2000:10,1000000000:6"
+  batch_cap: 32
+
+retrieval:
+  url: "http://127.0.0.1:8000/retrieve"
+  topk: 3
+  retrieval_depth: 20          # Request top-20 from dense retriever for reranking; return top-3
+  cross_turn_dedup: false

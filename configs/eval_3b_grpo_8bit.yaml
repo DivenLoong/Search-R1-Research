@@ -1,0 +1,32 @@
+# 8-bit quantization ablation configuration for Search-R1 3B Base + GRPO.
+# Used for paired precision-loss comparison (same questions, seed, batch) vs 4-bit NF4.
+
+model:
+  path: "./models/searchr1-3b-em-grpo-v0.3"
+  precision: "8bit"
+
+data:
+  test_parquet: "./data/nq_hotpotqa_train/test.parquet"
+  rows_jsonl: null
+  split: "all"
+  limit: 4000
+
+rollout:
+  max_turns: 4
+  max_new_tokens: 500
+  max_obs_length: 500
+  temperature: 1.0
+  top_p: 0.95
+  seed: 0
+  early_stop_on_marker: true
+
+batching:
+  adaptive: true
+  batch_table: "700:16,1200:8,2000:6,1000000000:4"
+  batch_cap: 16
+
+retrieval:
+  url: "http://127.0.0.1:8000/retrieve"
+  topk: 3
+  retrieval_depth: 3
+  cross_turn_dedup: false
